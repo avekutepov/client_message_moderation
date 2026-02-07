@@ -6,5 +6,6 @@ public record ClientRequestDTO(
         String clientId,
         String eventId,
         String category,
-        Instant createdAt) {
+        Instant createdAt
+) {
 }
