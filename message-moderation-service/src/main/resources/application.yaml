@@ -1,11 +1,14 @@
 server:
-  port: 8081
+  port: 8080
 
 spring:
   application:
     name: message-moderation-service
   kafka:
     bootstrap-servers: localhost:9092
+    listener:
+      concurrency: 8
+      ack-mode: manual
 
     producer:
       acks: all
@@ -22,3 +25,26 @@ spring:
     redis:
       host: localhost
       port: 6379
+
+enrichment:
+  base-url: http://localhost:8081
+
+  http:
+    max-connections: 200
+    pending-acquire-max-count: 1000
+    pending-acquire-timeout-ms: 2000
+    response-timeout-ms: 3000
+    connect-timeout-ms: 1000
+
+moderation:
+  zone: "Asia/Almaty"
+  start: "08:00"
+  end: "17:00"
+  working-hours-categories:
+    - PAYMENT
+    - DELIVERY
+
+logging:
+  level:
+    root: INFO
+    com.example: DEBUG
